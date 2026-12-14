@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyTrack · Semester 1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="syllabus.js"></script>
+<script defer src="app.js"></script>
+<body>
+<header>
+  <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
+    <path fill="currentColor" d="M2 6Q10 5 17 10V33Q10 28 2 29Z"/>
+    <path fill="currentColor" opacity=".7" d="M19 10Q26 5 34 6V29Q26 28 19 33Z"/>
+    <path d="M21 8 30 2V23L21 29Z" fill="currentColor"/>
+  </svg>
+  <strong>StudyTrack</strong><span>Semester 1</span>
+  <button id="settings"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Settings</button>
+</header>
+<p id="warning" role="alert" hidden>Storage unavailable. Download a backup before leaving.</p>
+<div class="layout">
+  <aside>
+    <section class="overall">
+      <b id="ring"></b>
+      <div>Overall progress<small id="total"></small></div>
+    </section>
+    <h2>Subjects</h2>
+    <button id="subjects" aria-controls="subject-list" aria-expanded="false">
+      <span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <nav id="subject-list" aria-label="Subjects"></nav>
+  </aside>
+  <main>
+    <section class="hero">
+      <svg class="landscape" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".54" stop-color="white"/></linearGradient>
+          <mask id="mist"><path fill="url(#fade)" d="M0 0h390v200H0z"/></mask>
+          <path id="pine" d="M0 0-6 18-3 17-10 32-6 30-14 48-9 46-17 63H17L9 46 14 48 6 30 10 32 3 17 6 18Z"/>
+        </defs>
+        <g mask="url(#mist)" fill="currentColor">
+          <circle cx="272" cy="83" r="43" fill="#fff7da"/>
+          <path opacity=".2" d="M0 150 109 88 129 94 176 64 208 82 216 80 274 111 350 53 390 79V200H0Z"/>
+          <path opacity=".32" d="M0 160 105 112 122 116 158 100 215 127 245 112 255 114 334 76 390 98V200H0Z"/>
+          <path opacity=".45" d="M0 182Q86 113 150 130T277 139L390 90V200H0Z"/>
+          <path opacity=".65" d="M0 200Q90 139 189 164T390 119V200Z"/>
+          <g opacity=".87">
+            <use href="#pine" transform="translate(319 123) scale(.72)"/><use href="#pine" transform="translate(346 98) scale(1.05)"/>
+            <use href="#pine" transform="translate(378 68) scale(1.38)"/><use href="#pine" transform="translate(290 147) scale(.48)"/>
+            <path d="M144 200Q259 186 390 130V200Z"/>
+          </g>
+          <path d="M190 37q7 0 10 6 2-7 10-8m-42 15q5 0 7 4 2-5 7-5m39-25q4 0 6 3 2-4 6-4" fill="none" stroke="currentColor" stroke-width="2"/>
+        </g>
+      </svg>
+      <div id="code"></div>
+      <h1></h1>
+      <div class="stats" aria-live="polite"><span id="count"></span><b id="percent"></b></div>
+      <div class="track"><i id="bar"></i></div>
+    </section>
+    <div class="toolbar">
+      <div id="filters" role="group" aria-label="Filter topics">
+        <button>All</button><button>To do</button><button>Done</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="Search topics" aria-label="Search all subjects">
+      </label>
+      <button id="fold"></button>
+    </div>
+    <div id="units"></div>
+    <p id="empty" role="status" hidden></p>
+  </main>
+</div>
+<dialog aria-labelledby="title">
+  <div class="heading"><h2 id="title">Settings</h2><button id="close">Done</button></div>
+  <h3>Appearance</h3>
+  <div id="modes"><button>System</button><button>Light</button><button>Dark</button></div>
+  <h3>Accent color</h3>
+  <div id="colors"></div>
+  <h3>Progress and notes</h3>
+  <button id="backup">Download backup</button>
+  <button id="restore">Restore from backup</button>
+  <input hidden type="file" accept=".json,application/json">
+  <button id="csv">Export spreadsheet (.csv)</button>
+  <button id="reset">Reset progress and notes</button>
+</dialog>
+<template id="topic">
+  <div class="topic">
+    <label><input type="checkbox"><span></span></label>
+    <button aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9z"/></svg>
+    </button>
+    <textarea hidden rows="3" placeholder="Write a note…"></textarea>
+  </div>
+</template>
+</body>
+</html>
