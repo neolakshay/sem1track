@@ -7,6 +7,14 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="syllabus.js"></script>
 <script defer src="app.js"></script>
+<script>
+  if (location.protocol === 'https:') {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const analytics = document.createElement('script');
+    analytics.src = '/_vercel/insights/script.js';
+    document.head.append(analytics);
+  }
+</script>
 <body>
 <header>
   <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
