@@ -8,7 +8,7 @@
   --primary: light-dark(hsl(var(--h) 48% 45%), hsl(var(--h) 85% 81%));
   --tint: light-dark(hsl(var(--h) 80% 92%), hsl(var(--h) 31% 28%));
   --soft: color-mix(in srgb, var(--tint) 56%, var(--surface));
-  --line: color-mix(in srgb, var(--muted) 16%, transparent);
+  --line: color-mix(in srgb, var(--muted) 12%, transparent);
   --rail: color-mix(in srgb, var(--primary) 17%, var(--surface));
   font: 100%/1.5 "Roboto", "Segoe UI", Arial, sans-serif;
   color: var(--ink);
@@ -70,7 +70,7 @@ nav button:nth-child(3) b { background: #d4efeb; color: #17635c }
 nav button:nth-child(4) b { background: #dce8ff; color: #385f9e }
 nav button:nth-child(5) b { background: #f9dfee; color: #96406a }
 [aria-pressed=true] { background: var(--tint); color: var(--primary) }
-#filters [aria-pressed=true], #modes [aria-pressed=true] { font-weight: 600 }
+#filters [aria-pressed=true], #modes [aria-pressed=true] { background: transparent; font-weight: 600 }
 #subjects { display: none }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--tint); padding: 28px 32px 32px; border-radius: 28px }
 .landscape { position: absolute; z-index: -1; right: 0; bottom: 0; width: 44%; height: 100%; color: light-dark(hsl(var(--h) 45% 51%), hsl(var(--h) 45% 55%)) }
@@ -83,8 +83,20 @@ h1 { font-size: clamp(1.65rem, 2.45vw, 2.125rem); line-height: 1.2; letter-spaci
 .hero .track, .stats { width: 58% }
 .track i { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .2s }
 .toolbar { margin: 24px 0 18px; gap: 16px }
-#filters, #modes { background: var(--surface); padding: 4px; border-radius: 32px; border: 1px solid var(--line) }
-#filters button { min-height: 36px; padding: 0 19px; white-space: nowrap }
+#filters, #modes {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--surface); padding: 4px; border-radius: 32px; border: 1px solid var(--line);
+}
+:is(#filters, #modes)::before {
+  content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3);
+  background: var(--tint); border-radius: inherit; z-index: -1;
+}
+:is(#filters, #modes):has(:nth-child(2)[aria-pressed=true])::before { transform: translateX(100%) }
+:is(#filters, #modes):has(:nth-child(3)[aria-pressed=true])::before { transform: translateX(200%) }
+@media (prefers-reduced-motion: no-preference) {
+  :is(#filters, #modes)::before { transition: transform 300ms cubic-bezier(.2, 0, 0, 1) }
+}
+#filters button { min-height: 36px; padding: 0 14px; white-space: nowrap; font-weight: 600 }
 .search { margin-left: auto; gap: 10px; padding: 0 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; height: 44px; color: var(--muted); width: min(32%, 230px); cursor: text }
 .search input { min-width: 0; width: 100%; outline: none; font-size: .95rem; color: var(--ink) }
 .search:focus-within { color: var(--primary); padding-left: 21px }
@@ -108,12 +120,13 @@ summary b { background: var(--soft); color: var(--primary); padding: 6px 12px; b
 summary small { margin: 0 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums }
 summary .track { width: 12%; height: 6px }
 details[open] summary svg { transform: rotate(180deg) }
-.topic { display: grid; grid-template-columns: 1fr 44px; align-items: center; margin: 0 16px; padding: 0 0 0 10px; border-top: 1px solid var(--line) }
-.topic label { gap: 16px; min-height: 57px; padding: 13px 8px 13px 0; overflow-wrap: anywhere }
+.topic { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; margin: 0 16px; padding: 0 0 0 10px; border-top: 1px solid color-mix(in srgb, var(--muted) 9%, transparent) }
+.topic label { gap: 16px; min-height: 57px; padding: 13px 8px 13px 0 }
+.topic label span { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-wrap: pretty }
 [type=checkbox] { appearance: none; margin: 0; width: 20px; height: 20px; flex: none; border-radius: 6px; border: 1.8px solid var(--muted); display: grid; place-items: center }
 [type=checkbox]:checked { background: var(--primary); border-color: var(--primary) }
 :checked::after { content: ""; width: 5px; height: 10px; border: solid var(--surface); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg) }
-:checked + span { color: var(--muted); text-decoration: line-through }
+:checked + span { color: var(--muted) }
 .topic button { display: grid; place-items: center; color: var(--muted); opacity: .65 }
 .topic button:is(:hover,:focus-visible,.written,[aria-expanded=true]) { background: var(--tint); color: var(--primary); opacity: 1 }
 .topic button svg { width: 18px; height: 18px }
@@ -124,7 +137,7 @@ dialog::backdrop { background: #18122652; backdrop-filter: blur(9px) }
 body:has(dialog[open]) { overflow: hidden }
 .heading, #colors { justify-content: space-between }
 h3 { margin: 20px 0 10px; font-size: 1rem }
-#modes button { flex: 1 }
+#modes button { font-weight: 600 }
 #colors button { min-height: 0; width: 10%; max-width: 36px; aspect-ratio: 1 }
 #colors [aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 3px }
 dialog > button { display: block; width: 100%; padding: 12px 14px; background: var(--surface); margin-top: 4px; border-radius: 12px; text-align: left }
@@ -158,7 +171,7 @@ dialog > button { display: block; width: 100%; padding: 12px 14px; background: v
   nav button span { display: none }
   nav button:nth-child(n) b { display: block; width: auto; height: auto; background: none; color: inherit; font-size: .95rem }
 }
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   header span, summary .track { display: none }
   header strong { font-size: 1.25rem }
   #settings { padding: 0 12px; gap: 6px }
@@ -166,13 +179,14 @@ dialog > button { display: block; width: 100%; padding: 12px 14px; background: v
   .landscape { width: 44%; height: 48%; opacity: .65 }
   h1 { font-size: 1.55rem; width: 95%; margin: 6px 0 18px }
   .stats { font-size: .85rem; gap: 4px; flex-wrap: wrap }
-  .hero .track, .stats { width: max(70%, 193px) }
+  .hero .track, .stats { width: min(100%, max(70%, 193px)) }
   .toolbar { flex-wrap: wrap; justify-content: space-between; margin: 14px 0 12px }
   .search { order: -1; width: 100% }
   .search input { font-size: 1rem }
-  #filters button, #fold { padding: 0 10px; font-size: .875rem }
+  #filters button, #fold { padding: 0 8px; font-size: .875rem }
   summary { padding: 16px 12px; font-size: 1rem; gap: 8px }
   summary b { padding: 5px 8px; font-size: .8rem }
+  summary span, h1 { min-width: 0; overflow-wrap: anywhere }
   .topic { margin: 0 6px; padding-left: 8px }
   .topic label { gap: 12px }
   textarea { margin-left: 0 }
@@ -181,4 +195,68 @@ dialog > button { display: block; width: 100%; padding: 12px 14px; background: v
   #subjects { padding: 12px 5px; font-size: .9rem }
   .overall { gap: 6px; font-size: .8rem }
   #ring { font-size: .75rem; width: 44px; height: 44px }
+  summary { display: grid; grid-template-columns: 1fr auto auto; padding: 12px }
+  summary b { justify-self: start }
+  summary span { grid-area: 2 / 1 / 3 / -1 }
+  .topic { grid-template-columns: minmax(0, 1fr) 40px; padding-left: 4px; margin-inline: 4px }
+  .topic label { gap: 8px; padding-right: 2px }
+  .topic button { width: 40px }
+  dialog { padding: 16px }
+}
+@media (max-width: 300px) {
+  header, aside { gap: 6px }
+  .brand, #settings svg { display: none }
+  #settings { padding-inline: 8px }
+  .overall { flex: 1; min-width: 0 }
+  #subjects { width: 74px; flex: none }
+  .hero { padding: 14px }
+  h1 { font-size: 1.3rem; width: 100% }
+  .landscape { display: none }
+  #filters { width: 100% }
+  #fold { margin-left: auto }
+  #modes button { font-size: .8rem }
+}
+@media (max-width: 180px) {
+  :root { scrollbar-gutter: auto }
+  body { margin: 4px }
+  header, .layout { width: 100%; min-width: 0; gap: 4px }
+  header { height: auto; min-height: 52px; flex-wrap: wrap; padding-block: 6px }
+  header strong { font-size: 1rem }
+  #settings { min-height: 34px; min-width: 0; padding: 0 8px; font-size: .8rem }
+  .layout { padding-bottom: 12px }
+  aside { gap: 4px; flex-wrap: wrap }
+  .overall { min-width: 0; flex: 1; flex-wrap: wrap; gap: 3px }
+  #ring { width: 30px; height: 30px }
+  .overall > div { min-width: 0; max-width: 100%; font-size: .75rem; overflow-wrap: anywhere }
+  #total { font-size: .65rem; overflow-wrap: anywhere }
+  #subjects { width: 52px; padding: 8px 4px; font-size: .8rem }
+  #subjects svg { width: 14px; height: 14px }
+  .hero { padding: 10px; border-radius: 16px }
+  #code, .stats { min-width: 0; font-size: .75rem }
+  #code { max-width: 100%; overflow-wrap: anywhere; white-space: normal }
+  h1 { width: 100%; font-size: 1.1rem; overflow-wrap: anywhere }
+  .hero .track, .stats { min-width: 0; width: 100% }
+  .toolbar { gap: 4px }
+  #filters { width: 100%; min-width: 0 }
+  #filters button { min-width: 0; padding: 0; font-size: .7rem; overflow-wrap: anywhere }
+  .search { min-width: 0; width: 100%; padding-inline: 8px }
+  .search svg { width: 16px; height: 16px }
+  .search input { min-width: 0; font-size: .8rem }
+  #fold { min-height: 34px; margin-left: auto; padding-inline: 4px; font-size: .75rem }
+  details { border-radius: 14px; margin-bottom: 8px }
+  summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 8px }
+  summary b { grid-column: 1; font-size: .7rem }
+  summary span { grid-area: 2 / 1 / 3 / -1; min-width: 0; overflow-wrap: anywhere; font-size: .85rem }
+  summary small { grid-column: 2; grid-row: 1; font-size: .7rem }
+  summary svg { grid-column: 2; grid-row: 2; width: 16px; height: 16px }
+  .topic { grid-template-columns: minmax(0, 1fr) 30px; gap: 0; padding-left: 2px; margin-inline: 2px }
+  .topic label { gap: 5px; padding: 8px 2px 8px 0; font-size: .8rem }
+  [type=checkbox] { width: 16px; height: 16px }
+  .topic button { width: 30px; min-width: 30px }
+  .topic button svg { width: 15px; height: 15px }
+  textarea { font-size: .8rem }
+  dialog { width: calc(100% - 8px); padding: 10px }
+  dialog h2 { font-size: 1.1rem }
+  dialog h3 { font-size: .85rem }
+  dialog > button { padding: 8px; overflow-wrap: anywhere; font-size: .8rem }
 }

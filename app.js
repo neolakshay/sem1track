@@ -180,6 +180,8 @@ function render() {
   units.replaceChildren();
   subjects.forEach((s, i) => {
     if (!query && i !== state.active) return;
+    const nextUnit = s.units.findIndex(unit => !unit.every(completed));
+    const hasPreference = s.units.some((_, u) => Object.hasOwn(state.open, `${i}-${u}`));
     s.units.forEach((unit, u) => {
       const title = titles[i][u];
       const heading = `Unit ${u + 1}`;
@@ -192,14 +194,18 @@ function render() {
       card.dataset.subject = i;
       card.dataset.unit = u;
       const id = `${i}-${u}`;
-      card.open = query || filter ? true : state.open[id] ?? u === 0;
+      const initiallyOpen = query || filter ? true :
+        hasPreference ? state.open[id] === true : u === nextUnit;
+      card.open = initiallyOpen;
       card.innerHTML = `<summary><b>${heading}</b><span>${query ? codes[i] + ' · ' : ''}${title}</span>
         <small></small><div class="track"><i></i></div>
         <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>`;
       card.ontoggle = () => {
         if (!card.isConnected) return;
-        if (!query && !filter && state.open[id] !== card.open) {
-          state.open[id] = card.open;
+        if (!query && !filter && (state.open[id] ?? initiallyOpen) !== card.open) {
+          for (const item of units.children) {
+            state.open[`${i}-${item.dataset.unit}`] = item.open;
+          }
           save();
         }
         foldLabel();
